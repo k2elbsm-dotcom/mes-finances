@@ -309,17 +309,29 @@ main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .tb.r{font-size:16px;padding:0 14px}
 .search svg{z-index:1}
 .tabbar button{font-size:9.5px;letter-spacing:-.01em;min-width:0;overflow:hidden}
+
+/* barre supérieure flottante */
+.nb,.nb.solid{top:calc(env(safe-area-inset-top) + 8px);left:12px;right:12px;padding-top:0;border-radius:28px;background:var(--glass2);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--ghi),0 10px 30px light-dark(rgba(0,60,45,.16),rgba(0,0,0,.45));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);max-width:640px;margin:0 auto}
+.nb .wrap{height:56px;padding:0 8px 0 10px;gap:8px}
+.nb b{opacity:1;flex:none;text-align:left;padding:0;font-weight:700;font-size:16px}
+.brand{display:flex;align-items:center;gap:9px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.logo{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font:800 12px var(--rnd);color:#0b3a30;background:linear-gradient(160deg,#e6f5c8,#9fe3c3);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 3px 8px rgba(0,0,0,.15)}
+.nb .seg.cur button{min-width:44px;min-height:30px;padding:0 10px}
+.nb .cbtn{width:40px;height:40px}
+.lt{padding-top:calc(env(safe-area-inset-top) + 80px)}
+.hello{font-size:15px;color:var(--mut);margin-bottom:2px}
+.hello::first-letter{text-transform:uppercase}
 </style>
 </head>
 <body>
 <div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="nb" id="nb"><div class="wrap"><b>Mes finances</b>
+<div class="nb" id="nb"><div class="wrap"><span class="brand"><span class="logo" aria-hidden="true">DA</span><b>Mes finances</b></span>
+  <div class="seg cur" role="group" aria-label="Monnaie affichée"><button type="button" data-c="DZD" aria-pressed="true">DA</button><button type="button" data-c="EUR" aria-pressed="false">€</button></div>
   <button class="cbtn" id="setBtn" aria-label="Réglages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button>
 </div></div>
 
 <header class="lt"><div class="wrap">
-  <h1 id="lt">Mes finances</h1>
-  <div class="seg cur" role="group" aria-label="Monnaie affichée"><button type="button" data-c="DZD" aria-pressed="true">DA</button><button type="button" data-c="EUR" aria-pressed="false">€</button></div>
+  <div><div class="hello" id="hdate"></div><h1 id="lt">Bonjour</h1></div>
 </div></header>
 
 <div class="wrap">
@@ -674,7 +686,8 @@ $('#oth').addEventListener('click',()=>setCur(cur==='DZD'?'EUR':'DZD'));
 $('#prev').addEventListener('click',()=>{month=addM(month,-1);render()});
 $('#next').addEventListener('click',()=>{month=addM(month,1);render()});
 document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{if(view===b.dataset.v){scrollTo({top:0,behavior:'smooth'});return}view=b.dataset.v;V.innerHTML='';render();V.classList.remove('fade');void V.offsetWidth;V.classList.add('fade')}));
-const nb=$('#nb');const onScroll=()=>nb.classList.toggle('solid',scrollY>36);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const nb=$('#nb');const onScroll=()=>nb.classList.toggle('solid',scrollY>8);
+{const d=new Date(),hh=d.getHours();$('#lt').textContent=hh<5||hh>=18?'Bonsoir':hh<12?'Bonjour':'Bon après-midi';$('#hdate').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}addEventListener('scroll',onScroll,{passive:true});onScroll();
 V.addEventListener('click',e=>{
   const r=e.target.closest('.row');if(r){const t=tx.get(r.dataset.id);if(t)openForm(t);return}
   const m=e.target.closest('.mo');if(m){month=m.dataset.m;view='ops';q='';V.innerHTML='';render();scrollTo(0,0);return}
